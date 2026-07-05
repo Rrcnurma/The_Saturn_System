@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saturn System — Interactive 3D Scientific Visualization</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div id="loader">
+    <div class="ring"></div>
+    <div class="txt">Loading Saturn System</div>
+  </div>
+
+  <div id="title">
+    <div class="eyebrow">Outer Space / Scientific Visualization</div>
+    <h1>The <b>Saturn System</b><br />Interactive 3D Model</h1>
+    <div class="sub">Three.js · MeshPhongMaterial · WebGL</div>
+  </div>
+
+  <div id="info-overlay">
+    <h2>Technical Info <span class="dot"></span><button id="info-toggle">▲ hide</button></h2>
+
+    <div class="group-title">Saturn Position (Real-Time)</div>
+    <div class="row"><span class="label">X</span><span class="value" id="pos-x">0.000</span></div>
+    <div class="row"><span class="label">Y</span><span class="value" id="pos-y">0.000</span></div>
+    <div class="row"><span class="label">Z</span><span class="value" id="pos-z">0.000</span></div>
+
+    <div class="group-title">Orbit Status</div>
+    <div class="row"><span class="label">Saturn Orbit Angle</span><span class="value" id="orbit-angle">0.0°</span></div>
+    <div class="row"><span class="label">Titan Orbit Angle</span><span class="value" id="titan-angle">0.0°</span></div>
+
+    <div class="group-title">Geometry (Triangles)</div>
+    <div class="row"><span class="label">Saturn Sphere</span><span class="value" id="poly-saturn">0</span></div>
+    <div class="row"><span class="label">Rings</span><span class="value" id="poly-rings">0</span></div>
+    <div class="row"><span class="label">Total Polygons</span><span class="value accent" id="poly-count">0</span></div>
+  </div>
+
+  <div id="hint">
+    <kbd>Drag</kbd> Rotate &nbsp;·&nbsp; <kbd>Scroll</kbd> Zoom<br />
+    <kbd>Right-Drag</kbd> Pan
+  </div>
+
+  <canvas id="app"></canvas>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three":          "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/":  "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
